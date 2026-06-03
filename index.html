@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eğlenceli Matematik | Eğlenceli Matematik Dergisi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ana-renk: #ff6b6b; /* Çocuk dergisi için tatlı mercan */
+            --ikincil-renk: #0284c7; /* Modern gök mavisi */
+            --arka-plan: #f8fafc; /* Göz yormayan açık gri/mavi */
+            --yazi-renk: #1e293b;
+            --beyaz: #ffffff;
+        }
+
+        body { 
+            font-family: 'Quicksand', sans-serif; 
+            background-color: var(--arka-plan); 
+            color: var(--yazi-renk); 
+            margin: 0; 
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Üst Bar */
+        nav {
+            background-color: var(--beyaz);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 26px;
+            color: var(--ana-renk);
+            text-decoration: none;
+        }
+
+        /* Ana Gövde */
+        .magazine-container { 
+            max-width: 950px; 
+            margin: 30px auto; 
+            background: var(--beyaz); 
+            padding: 0; 
+            border-radius: 24px; 
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border: 6px solid #ffeaa7; /* Tatlı sarı dış çerçeve */
+        }
+
+        /* Üst Tanıtım & Kapak Bölümü */
+        .cover-section {
+            display: flex;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, #fab1a0, #ff7675);
+            padding: 40px;
+            color: white;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .cover-image-wrapper {
+            flex: 1;
+            min-width: 260px;
+            text-align: center;
+        }
+
+        /* RESMİ BURAYA EKLEYECEKSİN */
+        .magazine-cover {
+            width: 250px;
+            height: 340px;
+            background-color: #eee;
+            border-radius: 16px;
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.15);
+            object-fit: cover;
+            border: 4px solid white;
+            transition: transform 0.3s ease;
+        }
+
+        .magazine-cover:hover {
+            transform: rotate(-2deg) scale(1.03);
+        }
+
+        .cover-text {
+            flex: 1.5;
+            min-width: 300px;
+        }
+
+        .cover-text h1 {
+            font-size: 38px;
+            margin: 0 0 10px 0;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .issue-badge {
+            background: #ffeaa7;
+            color: #d63031;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        /* Çözümler İçerik Alanı */
+        .solutions-content {
+            padding: 40px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            background: #ffeaa7;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            color: #e17055;
+            font-size: 22px;
+            display: inline-block;
+        }
+
+        h2 { 
+            color: var(--ikincil-renk); 
+            margin-top: 40px; 
+            font-size: 20px; 
+            border-left: 5px solid var(--ikincil-renk); 
+            padding-left: 12px;
+            font-weight: 700;
+        }
+
+        p, li { font-size: 16px; color: #334155; }
+        
+        ul { list-style: none; padding: 0; }
+        
+        li { 
+            background: #f8fafc;
+            margin-bottom: 12px;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .cevap { 
+            background-color: #f0fdf4; 
+            color: #166534; 
+            font-weight: bold; 
+            padding: 6px 12px; 
+            border-radius: 6px; 
+            display: inline-block; 
+            margin-top: 6px; 
+            font-family: monospace; 
+            font-size: 15px; 
+            border: 1px solid #bbf7d0;
+        }
+
+        .islem { 
+            font-family: 'Courier New', Courier, monospace; 
+            background: #f0f9ff; 
+            padding: 12px; 
+            border-radius: 8px; 
+            display: block; 
+            color: #0369a1; 
+            font-weight: bold; 
+            margin: 8px 0;
+            border-left: 4px solid #38bdf8;
+            font-size: 15px;
+        }
+
+        /* Tablo Tasarımı */
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px; 
+            background: #ffffff; 
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+
+        th, td { border: 1px solid #e2e8f0; padding: 14px; text-align: left; }
+        
+        th { background-color: #f1f5f9; color: #0f172a; font-weight: 700; }
+
+        .sema { 
+            background: #f8fafc; 
+            padding: 18px; 
+            border-radius: 10px; 
+            font-family: monospace; 
+            font-size: 15px; 
+            font-weight: bold; 
+            color: #0f172a; 
+            border: 2px dashed #94a3b8; 
+            text-align: center; 
+            margin: 15px 0;
+        }
+
+        .test-sorusu {
+            background: #fff;
+            border-left: 5px solid #a855f7;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        @media (max-width: 650px) {
+            .cover-section { padding: 20px; text-align: center; }
+            .cover-text h1 { font-size: 28px; }
+            .solutions-content { padding: 20px; }
+            table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">✨ Eğlenceli Matematik </a>
+        <div style="font-weight: 600; color: #64748b;">Sayı:1 Mayıs 2026</div>
+    </nav>
+
+    <div class="magazine-container">
+        
+        <div class="cover-section">
+            <div class="cover-image-wrapper">
+                <img src="kapak.png" alt="Dergi Kapağı" class="magazine-cover">
+            </div>
+            <div class="cover-text">
+                <span class="issue-badge">ÖDEV KONTROL KÖŞESİ</span>
+                <h1>Cebirsel İfadeler ve Örüntüler</h1>
+                <p>Merhaba arkadaşım ben Rabia Erva. Dergimdeki bulmaca ve ödevlerin çözümlerini senin için hazırladım. Hadi cevaplarını kontrol et!</p>
+            </div>
+        </div>
+
+        <div class="solutions-content">
+            <div class="section-header">
+                <div class="section-title">✏️ Ödev Çözüm Anahtarı</div>
+            </div>
+
+            <h2>ETKİNLİK 1: SÖZELİ CEBİRSELE ÇEVİRME</h2>
+            <ul>
+                <li><strong>a) Ayşe'nin parasının 5 eksiğinin 10 katı:</strong> <br><span class="cevap">10 * (x - 5)</span></li>
+                <li><strong>b) Bir sınıfın sıra sayısının 6 katının 7 eksiği:</strong> <br><span class="cevap">6x - 7</span></li>
+                <li><strong>c) Bir okuldaki sınıf sayısının 1/4'ü:</strong> <br><span class="cevap">x / 4</span></li>
+                <li><strong>d) Bir kutudaki oyuncak ayı sayısının 3 katının yarısı:</strong> <br><span class="cevap">3x / 2</span></li>
+            </ul>
+
+            <h2>ETKİNLİK 2: SÖZEL İFADELER YAZMA</h2>
+            <ul>
+                <li><strong>a) x + 6 &rightarrow;</strong> <br><span class="cevap">Bir sayının 6 fazlası</span></li>
+                <li><strong>b) 50x &rightarrow;</strong> <br><span class="cevap">Bir sayının 50 katı</span></li>
+                <li><strong>c) 3x + 2 &rightarrow;</strong> <br><span class="cevap">Bir sayının 3 katının 2 fazlası</span></li>
+                <li><strong>d) (8+3).z &rightarrow;</strong> <br><span class="cevap">8 ile 3'ün toplamının z katı</span></li>
+                <li><strong>e) (6+z)/4 &rightarrow;</strong> <br><span class="cevap">Bir sayının 6 fazlasının çeyreği</span></li>
+                <li><strong>f) 8.3 + x &rightarrow;</strong> <br><span class="cevap">8'in 3 katının bir sayı fazlası</span></li>
+                <li><strong>g) 3x - 2 &rightarrow;</strong> <br><span class="cevap">Bir sayının 3 katının 2 eksiği</span></li>
+                <li><strong>h) (x+10).7 &rightarrow;</strong> <br><span class="cevap">Bir sayının 10 fazlasının 7 katı</span></li>
+                <li><strong>i) 80x - 30 &rightarrow;</strong> <br><span class="cevap">Bir sayının 80 katının 30 eksiği</span></li>
+                <li><strong>i-) (x+3)/2 &rightarrow;</strong> <br><span class="cevap">Bir sayının 3 fazlasının yarısı</span></li>
+            </ul>
+
+            <h2>ETKİNLİK 3: TABLO DOLDURMA (CEBİRSEL ÖZELLİKLER)</h2>
+            <table>
+                <tr>
+                    <th>Cebirsel İfade</th>
+                    <th>Değişkenler</th>
+                    <th>Terimler</th>
+                    <th>Katsayılar</th>
+                    <th>Sabit Terim</th>
+                </tr>
+                <tr>
+                    <td><strong>a) 4a - 2b</strong></td>
+                    <td>a, b</td>
+                    <td>4a, -2b</td>
+                    <td>4, -2</td>
+                    <td>Yok (0)</td>
+                </tr>
+                <tr>
+                    <td><strong>b) 2x - 3</strong></td>
+                    <td>x</td>
+                    <td>2x, -3</td>
+                    <td>2, -3</td>
+                    <td>-3</td>
+                </tr>
+                <tr>
+                    <td><strong>c) 76 - 8a</strong></td>
+                    <td>a</td>
+                    <td>76, -8a</td>
+                    <td>76, -8</td>
+                    <td>76</td>
+                </tr>
+                <tr>
+                    <td><strong>d) 18 + 3a</strong></td>
+                    <td>a</td>
+                    <td>18, 3a</td>
+                    <td>18, 3</td>
+                    <td>18</td>
+                </tr>
+            </table>
+
+            <h2>ETKİNLİK 4: CEBİRSEL İFADELERİN DEĞERİNİ HESAPLAMA</h2>
+            <div class="test-sorusu">
+                <p><strong>a) a = 10 için; a + 8 = ?</strong></p>
+                <span class="cevap">Çözüm: 10 + 8 = 18</span>
+            </div>
+            <div class="test-sorusu">
+                <p><strong>b) b = 12 için; b/2 + 5 = ?</strong></p>
+                <span class="cevap">Çözüm: 12/2 + 5 = 6 + 5 = 11</span>
+            </div>
+            <div class="test-sorusu">
+                <p><strong>c) c = 6 için; 3.(c-2) / 4 = ?</strong></p>
+                <span class="cevap">Çözüm: 3.(6-2) / 4 = (3 * 4) / 4 = 3</span>
+            </div>
+
+            <h2>ETKİNLİK 5: CEBİRSEL İFADELERİN ANLAMI</h2>
+            <ul>
+                <li><strong>a) 3a =</strong> <span class="cevap">a + a + a</span></li>
+                <li><strong>b) 2a + 3b =</strong> <span class="cevap">a + a + b + b + b</span></li>
+                <li><strong>c) 4x + 2 =</strong> <span class="cevap">x + x + x + x + 2</span></li>
+                <li><strong>d) 2m + 1 =</strong> <span class="cevap">m + m + 1</span></li>
+                <li><strong>e) 12a =</strong> <span class="cevap">12 * a</span></li>
+                <li><strong>f) 4x =</strong> <span class="cevap">x + x + x + x</span></li>
+            </ul>
+
+            <h2>ETKİNLİK 6: ÖRÜNTÜLER VE GENEL TERİM</h2>
+            <p><strong>Verilen Örüntü Dizisi:</strong> 10, 17, 24, 31, 38...</p>
+            <p><strong>a) Yukarıdaki örüntünün genel terimini bulunuz:</strong></p>
+            <span class="islem">Artış miktarı = 7. n=1 için ilk terim 10 olmalı -> 7*1 + 3 = 10</span>
+            <span class="cevap">Genel Terim: 7n + 3</span>
+            
+            <p><strong>b) Örüntünün 10. adımını bulunuz:</strong></p>
+            <span class="islem">n = 10 için -> 7 * 10 + 3 = 70 + 3</span>
+            <span class="cevap">10. Adım Sonucu: 73</span>
+
+            <h2>ETKİNLİK 7: ALGORİTMA VE AKIŞ ŞEMASI</h2>
+            <p><strong>Kural:</strong> 2n + 3 işlemini yap.</p>
+            <p><strong>Örüntünün 20. adımı:</strong> <span class="cevap">2 * 20 + 3 = 43</span></p>
+            <p><strong>Örüntünün 55. adımı:</strong> <span class="cevap">2 * 55 + 3 = 113</span></p>
+            <p><strong>Akış Şeması Görseli:</strong></p>
+            <div class="sema">[ Başla ] ──> [ n Sayısını Gir ] ──> [ 2n + 3 İşlemini Yap ] ──> [ Sonucu Ekrana Yaz ] ──> [ Bitir ]</div>
+
+            <h2>ETKİNLİK 8: MEHMET'İN TAHMİN OYUNU</h2>
+            <p><strong>Soru:</strong> Tuttuğu sayı 5 olup 5. adım sonucu 20 çıkıyorsa noktalı yere ne yazılmalıdır?</p>
+            <span class="islem">4. adım sonu formül: 3x + 2 -> x=5 için sonuç 17 çıkar. Sonucun 20 olması için 3 eklenmelidir.</span>
+            <span class="cevap">5. Adım (Noktalı Yer): "Bulduğun sayıya 3 ekle"</span>
+
+            <h2>BİLİNMEYEN NİCELİKLER (TEST)</h2>
+            <div class="test-sorusu">
+                <p><strong>Soru 1:</strong> Pullardan kaç tanesi cebirsel ifadedir?</p>
+                <span class="cevap">Cevap: B) 2</span>
+            </div>
+            <div class="test-sorusu">
+                <p><strong>Soru 2:</strong> Ali'nin parasının 2 katının çeyreği sözel ifadesine uygun cebirsel ifade?</p>
+                <span class="cevap">Cevap: C) 2x / 4</span>
+            </div>
+            <div class="test-sorusu">
+                <p><strong>Soru 3:</strong> Ali tanesi 30 TL olan kalemden z tane almıştır. Ödediği fiyat?</p>
+                <span class="cevap">Cevap: A) 30z</span>
+            </div>
+            <div class="test-sorusu">
+                <p><strong>Soru 4:</strong> Kilosu a TL olan elmadan 3 kg, kilosu x TL olan portakaldan 2 kg alınırsa?</p>
+                <span class="cevap">Cevap: A) 3a + 2x</span>
+            </div>
+            <div class="test-sorusu">
+                <p><strong>Soru 5:</strong> Zeynep'in yaşı, kardeşinin yaşının 2 katıdır. Zeynep x yaşında ise kardeşinin yaşı?</p>
+                <span class="cevap">Cevap: B) 2x</span>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Eğlenceli Matematik Çocuk Dergisi - Tüm Hakları Saklıdır.
+    </footer>
+
+</body>
+</html>
